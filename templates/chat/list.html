@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block title %}My Chats - AI Interviewer{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h2>My Chat Sessions</h2>
+    <form action="{% url 'chat:create' %}" method="post" class="inline-form">
+        {% csrf_token %}
+        <input type="text" name="title" placeholder="New chat title" class="form-input">
+        <label class="checkbox-label">
+            <input type="checkbox" name="is_public"> Public
+        </label>
+        <button type="submit" class="btn btn-primary">Create Chat</button>
+    </form>
+</div>
+
+<div class="chat-list">
+    {% if sessions %}
+        {% for session in sessions %}
+            <div class="chat-card">
+                <h3><a href="{% url 'chat:chat' session.id %}">{{ session.title }}</a></h3>
+                <p class="meta">
+                    Updated: {{ session.updated_at|date:"M d, Y H:i" }}
+                    {% if session.is_public %}
+                        <span class="badge badge-public">Public</span>
+                        <a href="{% url 'chat:public_chat' session.id %}" class="public-link" target="_blank">Public URL</a>
+                    {% endif %}
+                </p>
+                <form action="{% url 'chat:delete' session.id %}" method="post" class="inline-form">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-small btn-danger" onclick="return confirm('Delete this chat?')">Delete</button>
+                </form>
+            </div>
+        {% endfor %}
+    {% else %}
+        <p class="empty-state">No chat sessions yet. Create one above!</p>
+    {% endif %}
+</div>
+{% endblock %}

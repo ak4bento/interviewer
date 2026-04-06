@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}{{ knowledge.title }} - AI Interviewer{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h2>{{ knowledge.title }}</h2>
+    <div class="actions">
+        <a href="{% url 'knowledge:update' knowledge.pk %}" class="btn btn-secondary">Edit</a>
+        <a href="{% url 'knowledge:list' %}" class="btn">Back to List</a>
+    </div>
+</div>
+
+<div class="knowledge-detail">
+    <p class="meta">Created: {{ knowledge.created_at|date:"M d, Y H:i" }}</p>
+    {% if knowledge.file %}
+        <p class="file-link">File: <a href="{{ knowledge.file.url }}" target="_blank">{{ knowledge.file.name }}</a></p>
+    {% endif %}
+    <div class="content">
+        {{ knowledge.content|linebreaks }}
+    </div>
+</div>
+{% endblock %}

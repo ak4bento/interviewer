@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block title %}Public Chat - {{ session.title }}{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h2>{{ session.title }}</h2>
+    <p class="meta">Chat with {{ session.owner.username }}'s AI persona</p>
+</div>
+
+<div class="chat-container">
+    <div class="messages" id="messages">
+        {% for message in messages %}
+            <div class="message-bubble {{ message.role }}">
+                <div class="message-role">{{ message.role|title }}</div>
+                <div class="message-content">{{ message.content|linebreaks }}</div>
+                <div class="message-time">{{ message.created_at|date:"H:i" }}</div>
+            </div>
+        {% endfor %}
+    </div>
+
+    <form method="post" class="message-form">
+        {% csrf_token %}
+        <textarea name="content" placeholder="Type your message..." rows="2" required></textarea>
+        <button type="submit" class="btn btn-primary">Send</button>
+    </form>
+</div>
+{% endblock %}

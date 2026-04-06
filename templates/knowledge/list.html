@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block title %}My Knowledge - AI Interviewer{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h2>My Knowledge Base</h2>
+    <a href="{% url 'knowledge:create' %}" class="btn btn-primary">Add New Knowledge</a>
+</div>
+
+<div class="knowledge-list">
+    {% if knowledge_items %}
+        {% for item in knowledge_items %}
+            <div class="knowledge-card">
+                <h3><a href="{% url 'knowledge:detail' item.pk %}">{{ item.title }}</a></h3>
+                <p class="meta">Created: {{ item.created_at|date:"M d, Y" }}</p>
+                <p class="preview">{{ item.content|truncatewords:30 }}</p>
+                <div class="actions">
+                    <a href="{% url 'knowledge:detail' item.pk %}" class="btn btn-small">View</a>
+                    <a href="{% url 'knowledge:update' item.pk %}" class="btn btn-small btn-secondary">Edit</a>
+                    <form action="{% url 'knowledge:delete' item.pk %}" method="post" class="inline-form">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-small btn-danger" onclick="return confirm('Are you sure?')">Delete</button>
+                    </form>
+                </div>
+            </div>
+        {% endfor %}
+    {% else %}
+        <p class="empty-state">No knowledge items yet. <a href="{% url 'knowledge:create' %}">Create your first one</a></p>
+    {% endif %}
+</div>
+{% endblock %}
